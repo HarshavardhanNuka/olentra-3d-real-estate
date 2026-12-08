@@ -164,6 +164,13 @@ ${message || "No message provided."}
     }
   })
 
-  .listen({ port: PORT, hostname: "0.0.0.0" });
+  ;
 
-console.log(`Olentra backend running at http://localhost:${PORT}`);
+// Vercel invokes the exported Elysia app as a Function.
+// Locally, keep the Bun HTTP server so "bun run index.js" still works.
+if (!process.env.VERCEL) {
+  app.listen({ port: PORT, hostname: "0.0.0.0" });
+  console.log(`Olentra backend running at http://localhost:${PORT}`);
+}
+
+export default app;
