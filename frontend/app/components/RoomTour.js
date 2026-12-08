@@ -128,9 +128,6 @@ export default function RoomTour({ activeRoom }) {
           <PanoramaSphere room={activeRoom} />
         </Suspense>
       </Canvas>
-      <div className="room-tour-loading">
-        <span className="loader-dot" /> Loading 360° room view…
-      </div>
       <div className="room-tour-canvas-hint">
         <span>360° PANORAMA</span>
         <span>DRAG TO LOOK AROUND · SCROLL TO ZOOM</span>
