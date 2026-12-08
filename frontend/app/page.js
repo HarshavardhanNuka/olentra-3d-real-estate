@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
   Bath,
   BedDouble,
+  BedDouble,
   Building2,
   Check,
   Compass,
@@ -16,12 +17,18 @@ import {
   Menu,
   Move3D,
   Ruler,
+  Sofa,
   Sparkles,
 } from "lucide-react";
 
 const BuildingScene = dynamic(() => import("./components/BuildingScene"), {
   ssr: false,
   loading: () => <div className="scene-loading"><span className="loader-dot" /> Preparing the 3D residence…</div>,
+});
+
+const RoomTour = dynamic(() => import("./components/RoomTour"), {
+  ssr: false,
+  loading: () => <div className="room-tour-loading"><span className="loader-dot" /> Preparing the 360° room tour…</div>,
 });
 
 const floors = Array.from({ length: 12 }, (_, index) => 12 - index);
@@ -97,6 +104,7 @@ function ApartmentPlan({ apartment }) {
 export default function HomePage() {
   const [activeFloor, setActiveFloor] = useState(8);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeRoom, setActiveRoom] = useState("living");
   const [selectedApartmentIndex, setSelectedApartmentIndex] = useState(0);
 
   const selectedApartment = apartmentOptions[selectedApartmentIndex];
@@ -322,6 +330,94 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="room-tour-section" id="room-tour">
+        <div className="section-heading room-tour-heading">
+          <div>
+            <div className="eyebrow"><span className="eyebrow-line" /> STEP INSIDE · 360° ROOM TOUR</div>
+            <h2>See how life <em>feels.</em></h2>
+          </div>
+          <p>Look around two sample interiors in a full 360° panorama. Drag the view to explore every corner, or scroll to zoom.</p>
+        </div>
+
+        <div className="room-tour-layout">
+          <div className="room-tour-visual">
+            <div className="room-tour-visual-top">
+              <span><Sparkles size={14} /> IMMERSIVE INTERIOR PREVIEW</span>
+              <span className="room-tour-live"><i /> 360° VIEW</span>
+            </div>
+            <div className="room-tour-frame">
+              <RoomTour activeRoom={activeRoom} />
+            </div>
+            <div className="room-tour-visual-bottom">
+              <span>MOVE YOUR VIEW TO EXPLORE THE SPACE</span>
+              <span>USE SCROLL TO ADJUST THE VIEW</span>
+            </div>
+          </div>
+
+          <aside className="room-tour-info">
+            <span className="panel-kicker">CHOOSE A ROOM</span>
+            <div className="room-tour-tabs" role="tablist" aria-label="Choose a room">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeRoom === "living"}
+                className={`room-tour-tab ${activeRoom === "living" ? "active" : ""}`}
+                onClick={() => setActiveRoom("living")}
+              >
+                <Sofa size={17} />
+                <span>LIVING ROOM</span>
+                {activeRoom === "living" && <Check size={14} />}
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeRoom === "bedroom"}
+                className={`room-tour-tab ${activeRoom === "bedroom" ? "active" : ""}`}
+                onClick={() => setActiveRoom("bedroom")}
+              >
+                <BedDouble size={17} />
+                <span>BEDROOM</span>
+                {activeRoom === "bedroom" && <Check size={14} />}
+              </button>
+            </div>
+
+            <div className="room-tour-room-copy" aria-live="polite">
+              <span className="room-tour-room-number">{activeRoom === "living" ? "01" : "02"} / 02</span>
+              <h3>{activeRoom === "living" ? "The living room" : "The master bedroom"}</h3>
+              <p>
+                {activeRoom === "living"
+                  ? "A welcoming space for slow mornings and long conversations, with natural light, warm finishes and a view towards the outdoors."
+                  : "A restful private retreat with a soft palette, layered lighting and room to unwind at the end of the day."}
+              </p>
+              <div className="room-tour-features">
+                {activeRoom === "living" ? (
+                  <>
+                    <span>OPEN LOUNGE</span>
+                    <span>DAYLIGHT</span>
+                    <span>OUTDOOR VIEW</span>
+                  </>
+                ) : (
+                  <>
+                    <span>PRIVATE SUITE</span>
+                    <span>SOFT LIGHT</span>
+                    <span>CALM FINISHES</span>
+                  </>
+                )}
+              </div>
+            </div>
+
+            <a className="button button-outline room-tour-enquire" href="#contact">
+              Enquire about a residence <ArrowUpRight size={15} />
+            </a>
+          </aside>
+        </div>
+
+        <p className="room-tour-credit">
+          360° panorama assets: <a href="https://polyhaven.com/a/cayley_interior" target="_blank" rel="noreferrer">Cayley Interior</a> and <a href="https://polyhaven.com/a/hotel_room" target="_blank" rel="noreferrer">Hotel Room</a> by Greg Zaal · Poly Haven · CC0.
+          These are illustrative sample interiors, not photographs of a specific Aurelia apartment.
+        </p>
       </section>
 
       <section className="story-strip" id="location">
