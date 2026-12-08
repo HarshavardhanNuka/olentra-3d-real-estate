@@ -7,14 +7,12 @@ import {
   ArrowRight,
   ArrowUpRight,
   Building2,
-  CalendarDays,
   Check,
   Compass,
   Home,
   Layers3,
   Menu,
   Move3D,
-  Play,
   Sparkles,
 } from "lucide-react";
 
