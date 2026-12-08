@@ -58,6 +58,43 @@ function FloorLevel({ floor, activeFloor, onSelect, width = 1.75 }) {
         <boxGeometry args={[width * 0.82, 0.025, 0.035]} />
         <meshStandardMaterial color={selected ? "#fff0cb" : "#a9b8ae"} metalness={0.7} roughness={0.2} />
       </mesh>
+
+      {/* Rear facade glazing: keeps the building detailed when viewed from behind. */}
+      {[-0.52, 0, 0.52].map((x) => (
+        <mesh key={`rear-${x}`} position={[x, 0, -0.651]}>
+          <boxGeometry args={[0.36, 0.19, 0.025]} />
+          <meshPhysicalMaterial
+            color={selected ? "#f9e4bb" : "#9ec8c1"}
+            metalness={0.15}
+            roughness={0.12}
+            transmission={0.2}
+            transparent
+            opacity={0.8}
+          />
+        </mesh>
+      ))}
+
+      {/* Narrow side windows add detail to both elevations. */}
+      {[-1, 1].map((side) => (
+        <group key={`side-${side}`}>
+          {[-0.34, 0.34].map((z) => (
+            <mesh
+              key={z}
+              position={[side * (width / 2 + 0.014), 0, z]}
+            >
+              <boxGeometry args={[0.025, 0.17, 0.25]} />
+              <meshPhysicalMaterial
+                color={selected ? "#f9e4bb" : "#9ec8c1"}
+                metalness={0.15}
+                roughness={0.12}
+                transmission={0.15}
+                transparent
+                opacity={0.78}
+              />
+            </mesh>
+          ))}
+        </group>
+      ))}
     </group>
   );
 }
