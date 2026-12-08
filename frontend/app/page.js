@@ -108,6 +108,59 @@ export default function HomePage() {
   const [selectedApartmentIndex, setSelectedApartmentIndex] = useState(0);
 
   const selectedApartment = apartmentOptions[selectedApartmentIndex];
+  const [bookingStatus, setBookingStatus] = useState({ type: "idle", message: "" });
+
+  async function handleBookingSubmit(event) {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const visitorMessage = String(formData.get("message") || "").trim();
+    const bookingMessage = [
+      `Requested residence: ${selectedApartment.unit} — ${selectedApartment.type}`,
+      `Selected level: ${activeFloor}`,
+      visitorMessage ? `Visitor message: ${visitorMessage}` : "",
+    ]
+      .filter(Boolean)
+      .join("\\n");
+
+    const payload = {
+      name: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      phone: String(formData.get("phone") || "").trim(),
+      preferredDate: String(formData.get("preferredDate") || "").trim(),
+      message: bookingMessage,
+    };
+
+    setBookingStatus({ type: "loading", message: "Sending your viewing request…" });
+
+    try {
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+      const response = await fetch(`${apiBase}/api/bookings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "We could not send your request. Please try again.");
+      }
+
+      setBookingStatus({
+        type: "success",
+        message: result.confirmationSent
+          ? "Your viewing request has been sent. A confirmation email is on its way."
+          : "Your viewing request has been sent to our team. A visitor confirmation email could not be sent.",
+      });
+      form.reset();
+    } catch (error) {
+      setBookingStatus({
+        type: "error",
+        message: error.message || "Unable to reach the booking service. Check that the backend is running.",
+      });
+    }
+  }
 
   return (
     <main className="site-shell">
@@ -134,7 +187,7 @@ export default function HomePage() {
           <a href="#residences" onClick={() => setMenuOpen(false)}>Residences</a>
           <a href="#architecture" onClick={() => setMenuOpen(false)}>Architecture</a>
           <a href="#location" onClick={() => setMenuOpen(false)}>Location</a>
-          <a className="nav-contact" href="#contact" onClick={() => setMenuOpen(false)}>
+          <a className="nav-contact" href="#booking" onClick={() => setMenuOpen(false)}>
             Enquire <ArrowUpRight size={14} />
           </a>
         </nav>
@@ -324,7 +377,7 @@ export default function HomePage() {
               <div className="plan-key-row"><span>Bathrooms</span><strong>{selectedApartment.bathrooms}</strong></div>
               <div className="plan-key-row"><span>Balconies</span><strong>{selectedApartment.balconies}</strong></div>
               <div className="plan-key-row"><span>Availability</span><strong>{selectedApartment.availability}</strong></div>
-              <a className="button button-dark plan-enquire" href="#contact">
+              <a className="button button-dark plan-enquire" href="#booking">
                 Request a private viewing <ArrowUpRight size={15} />
               </a>
             </div>
@@ -408,7 +461,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <a className="button button-outline room-tour-enquire" href="#contact">
+            <a className="button button-outline room-tour-enquire" href="#booking">
               Enquire about a residence <ArrowUpRight size={15} />
             </a>
           </aside>
@@ -511,7 +564,7 @@ export default function HomePage() {
           Two sculpted towers rise from a garden-led setting. Explore the building,
           discover a residence and imagine the everyday from a different point of view.
         </p>
-        <a className="round-arrow" href="#contact" aria-label="Contact us"><ArrowUpRight size={21} /></a>
+        <a className="round-arrow" href="#booking" aria-label="Contact us"><ArrowUpRight size={21} /></a>
       </section>
 
       <footer className="site-footer" id="contact">
