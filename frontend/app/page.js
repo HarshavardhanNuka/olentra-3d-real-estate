@@ -6,6 +6,8 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  Bath,
+  BedDouble,
   Building2,
   Check,
   Compass,
@@ -13,6 +15,7 @@ import {
   Layers3,
   Menu,
   Move3D,
+  Ruler,
   Sparkles,
 } from "lucide-react";
 
@@ -23,9 +26,80 @@ const BuildingScene = dynamic(() => import("./components/BuildingScene"), {
 
 const floors = Array.from({ length: 12 }, (_, index) => 12 - index);
 
+const apartmentOptions = [
+  {
+    unit: "A-01",
+    name: "The Corner Residence",
+    type: "3 Bed Corner",
+    area: "1,480",
+    bedrooms: 3,
+    bathrooms: 3,
+    balconies: 2,
+    availability: "Available",
+    layout: "three-bed",
+    description: "A generous corner home with two balconies and open views on two sides.",
+  },
+  {
+    unit: "A-02",
+    name: "The Garden Residence",
+    type: "2 Bed Residence",
+    area: "1,180",
+    bedrooms: 2,
+    bathrooms: 2,
+    balconies: 1,
+    availability: "Available",
+    layout: "two-bed",
+    description: "A calm, efficient layout with a bright living space and a private balcony.",
+  },
+  {
+    unit: "B-01",
+    name: "The Signature Residence",
+    type: "3 Bed Signature",
+    area: "1,610",
+    bedrooms: 3,
+    bathrooms: 3,
+    balconies: 2,
+    availability: "Limited",
+    layout: "three-bed",
+    description: "A larger signature plan with an expansive living and dining room.",
+  },
+  {
+    unit: "B-02",
+    name: "The Courtyard Residence",
+    type: "2 Bed Residence",
+    area: "1,125",
+    bedrooms: 2,
+    bathrooms: 2,
+    balconies: 1,
+    availability: "Reserved",
+    layout: "two-bed",
+    description: "A thoughtfully planned two-bedroom home with a sheltered balcony.",
+  },
+];
+
+function ApartmentPlan({ apartment }) {
+  return (
+    <div className={`unit-plan ${apartment.layout}`} aria-label={`Illustrative floor plan for ${apartment.type}`}>
+      <div className="room room-living"><strong>LIVING + DINING</strong><small>22&apos; × 15&apos;</small></div>
+      <div className="room room-kitchen"><strong>KITCHEN</strong><small>10&apos; × 9&apos;</small></div>
+      <div className="room room-master"><strong>MASTER BEDROOM</strong><small>14&apos; × 12&apos;</small></div>
+      <div className="room room-bedroom"><strong>BEDROOM 02</strong><small>12&apos; × 11&apos;</small></div>
+      {apartment.bedrooms === 3 && (
+        <div className="room room-bedroom-two"><strong>BEDROOM 03</strong><small>11&apos; × 10&apos;</small></div>
+      )}
+      <div className="room room-bath"><strong>BATH</strong></div>
+      <div className="room room-balcony"><strong>BALCONY</strong></div>
+      <div className="room room-entry"><strong>ENTRY</strong></div>
+    </div>
+  );
+}
+
 export default function HomePage() {
   const [activeFloor, setActiveFloor] = useState(8);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [selectedApartmentIndex, setSelectedApartmentIndex] = useState(0);
+
+  const selectedApartment = apartmentOptions[selectedApartmentIndex];
 
   return (
     <main className="site-shell">
@@ -146,9 +220,106 @@ export default function HomePage() {
               <div><span>RESIDENCE COLLECTION</span><strong>Signature</strong></div>
               <div><span>CEILING HEIGHT</span><strong>3.2 metres</strong></div>
             </div>
-            <a className="button button-outline" href="#contact">
-              Enquire about this level <ArrowUpRight size={15} />
+            <a className="button button-outline" href="#floor-view">
+              Explore apartments <ArrowUpRight size={15} />
             </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="apartment-section" id="floor-view">
+        <div className="section-heading apartment-heading">
+          <div>
+            <div className="eyebrow"><span className="eyebrow-line" /> LEVEL {String(activeFloor).padStart(2, "0")} · RESIDENCE COLLECTION</div>
+            <h2>A closer look at <em>home.</em></h2>
+          </div>
+          <p>Choose an apartment on this illustrative floor plate to see its key details and availability.</p>
+        </div>
+
+        <div className="floor-view-layout">
+          <div className="floor-plate-card">
+            <div className="floor-plate-heading">
+              <span>LEVEL {String(activeFloor).padStart(2, "0")} · TYPICAL FLOOR PLATE</span>
+              <span>ILLUSTRATIVE · NOT TO SCALE</span>
+            </div>
+            <div className="floor-blueprint">
+              {apartmentOptions.map((apartment, index) => (
+                <button
+                  type="button"
+                  key={apartment.unit}
+                  className={`blueprint-unit unit-${index + 1} ${selectedApartmentIndex === index ? "active" : ""}`}
+                  onClick={() => setSelectedApartmentIndex(index)}
+                  aria-pressed={selectedApartmentIndex === index}
+                >
+                  <span className="blueprint-unit-number">{apartment.unit}</span>
+                  <strong>{apartment.type}</strong>
+                  <small>{apartment.area} SQ.FT.</small>
+                  <span className="blueprint-select">{selectedApartmentIndex === index ? "SELECTED" : "VIEW HOME"}</span>
+                </button>
+              ))}
+              <div className="floor-corridor"><span>COMMON CORRIDOR</span></div>
+              <div className="floor-core">
+                <div><span>LIFT</span><strong>01</strong></div>
+                <div><span>LIFT</span><strong>02</strong></div>
+                <div className="stair-core"><span>STAIRCASE</span><strong>↑</strong></div>
+              </div>
+            </div>
+            <div className="floor-plate-legend">
+              <span><i className="legend-home" /> Residences</span>
+              <span><i className="legend-core" /> Shared building core</span>
+              <span>Tap an apartment to inspect it</span>
+            </div>
+          </div>
+
+          <aside className="apartment-detail-card" aria-live="polite">
+            <div className="apartment-detail-top">
+              <span className="panel-kicker">SELECTED RESIDENCE</span>
+              <span className={`availability-pill ${selectedApartment.availability.toLowerCase()}`}>
+                <i /> {selectedApartment.availability}
+              </span>
+            </div>
+            <div className="apartment-unit-code">{selectedApartment.unit}<span> / LEVEL {activeFloor}</span></div>
+            <h3>{selectedApartment.name}</h3>
+            <p>{selectedApartment.description}</p>
+            <div className="apartment-area">
+              <strong>{selectedApartment.area}</strong>
+              <span>SQ. FT. SUPER BUILT-UP AREA</span>
+            </div>
+            <div className="apartment-specs">
+              <div><BedDouble size={17} /><strong>{selectedApartment.bedrooms}</strong><span>BEDROOMS</span></div>
+              <div><Bath size={17} /><strong>{selectedApartment.bathrooms}</strong><span>BATHROOMS</span></div>
+              <div><Ruler size={17} /><strong>{selectedApartment.balconies}</strong><span>BALCONIES</span></div>
+            </div>
+            <a className="button button-dark apartment-plan-link" href="#apartment-plan">
+              View apartment plan <ArrowUpRight size={15} />
+            </a>
+          </aside>
+        </div>
+
+        <div className="apartment-plan-section" id="apartment-plan">
+          <div className="apartment-plan-heading">
+            <div>
+              <div className="eyebrow"><span className="eyebrow-line" /> RESIDENCE {selectedApartment.unit} · LEVEL {String(activeFloor).padStart(2, "0")}</div>
+              <h2>Designed around <em>you.</em></h2>
+              <p>Illustrative room arrangement for the selected residence. Dimensions are indicative for this concept project.</p>
+            </div>
+            <div className="plan-area-stamp"><strong>{selectedApartment.area}</strong><span>SQ. FT.</span></div>
+          </div>
+
+          <div className="apartment-plan-content">
+            <ApartmentPlan apartment={selectedApartment} />
+            <div className="plan-key">
+              <span className="panel-kicker">PLAN KEY</span>
+              <h3>{selectedApartment.type}</h3>
+              <p>{selectedApartment.description}</p>
+              <div className="plan-key-row"><span>Bedrooms</span><strong>{selectedApartment.bedrooms}</strong></div>
+              <div className="plan-key-row"><span>Bathrooms</span><strong>{selectedApartment.bathrooms}</strong></div>
+              <div className="plan-key-row"><span>Balconies</span><strong>{selectedApartment.balconies}</strong></div>
+              <div className="plan-key-row"><span>Availability</span><strong>{selectedApartment.availability}</strong></div>
+              <a className="button button-dark plan-enquire" href="#contact">
+                Request a private viewing <ArrowUpRight size={15} />
+              </a>
+            </div>
           </div>
         </div>
       </section>
