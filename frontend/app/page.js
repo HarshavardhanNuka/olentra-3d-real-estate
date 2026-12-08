@@ -7,6 +7,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Bath,
+  CalendarDays,
   BedDouble,
   Building2,
   Check,
