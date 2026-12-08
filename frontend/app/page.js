@@ -419,6 +419,87 @@ export default function HomePage() {
         </p>
       </section>
 
+      <section className="booking-section" id="booking">
+        <div className="booking-heading">
+          <div>
+            <div className="eyebrow"><span className="eyebrow-line" /> YOUR NEXT CHAPTER STARTS HERE</div>
+            <h2>Make time for <em>something extraordinary.</em></h2>
+            <p>Arrange a private viewing with our residences team. Share a few details and we’ll be in touch.</p>
+          </div>
+          <div className="booking-note">
+            <span className="panel-kicker">PRIVATE VIEWINGS</span>
+            <strong>By appointment</strong>
+            <small>A personal introduction to the residence and its spaces.</small>
+          </div>
+        </div>
+
+        <div className="booking-layout">
+          <form className="booking-form" onSubmit={handleBookingSubmit}>
+            <div className="booking-form-title">
+              <span className="panel-kicker">BOOK A VIEWING</span>
+              <span className="booking-required-note">FIELDS MARKED * ARE REQUIRED</span>
+            </div>
+
+            <div className="booking-fields">
+              <label className="booking-field">
+                <span>Full name *</span>
+                <input name="name" type="text" placeholder="Your name" autoComplete="name" minLength={2} maxLength={100} required />
+              </label>
+              <label className="booking-field">
+                <span>Email address *</span>
+                <input name="email" type="email" placeholder="you@example.com" autoComplete="email" maxLength={254} required />
+              </label>
+              <label className="booking-field">
+                <span>Phone number *</span>
+                <input name="phone" type="tel" placeholder="+91 98765 43210" autoComplete="tel" minLength={7} maxLength={25} required />
+              </label>
+              <label className="booking-field">
+                <span>Preferred viewing date *</span>
+                <input name="preferredDate" type="date" min={new Date().toISOString().slice(0, 10)} required />
+              </label>
+              <label className="booking-field booking-message-field">
+                <span>Anything we should know? <small>OPTIONAL</small></span>
+                <textarea name="message" rows={4} maxLength={1500} placeholder="Tell us about your preferred time or any questions…" />
+              </label>
+            </div>
+
+            <div className="booking-submit-row">
+              <button className="button button-dark booking-submit" type="submit" disabled={bookingStatus.type === "loading"}>
+                {bookingStatus.type === "loading" ? "Sending request…" : "Request a private viewing"}
+                <ArrowUpRight size={16} />
+              </button>
+              <span className="booking-privacy">Your details are used only to respond to this enquiry.</span>
+            </div>
+
+            {bookingStatus.type !== "idle" && (
+              <p className={`booking-status ${bookingStatus.type}`} role="status" aria-live="polite">
+                {bookingStatus.message}
+              </p>
+            )}
+          </form>
+
+          <aside className="booking-summary">
+            <div className="booking-summary-icon"><CalendarDays size={20} /></div>
+            <span className="panel-kicker">YOUR VIEWING REQUEST</span>
+            <h3>A personal look<br />at <em>Aurelia.</em></h3>
+            <div className="booking-summary-row">
+              <span>SELECTED RESIDENCE</span>
+              <strong>{selectedApartment.unit} · {selectedApartment.type}</strong>
+            </div>
+            <div className="booking-summary-row">
+              <span>LEVEL</span>
+              <strong>{String(activeFloor).padStart(2, "0")}</strong>
+            </div>
+            <div className="booking-summary-row">
+              <span>AREA</span>
+              <strong>{selectedApartment.area} sq. ft.</strong>
+            </div>
+            <p>Our team will review your preferred date and contact you to coordinate a suitable appointment.</p>
+            <div className="booking-summary-foot">AURELIA RESIDENCES · HYDERABAD</div>
+          </aside>
+        </div>
+      </section>
+
       <section className="story-strip" id="location">
         <div className="story-icon"><Compass size={21} /></div>
         <div>
