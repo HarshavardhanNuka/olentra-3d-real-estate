@@ -8,7 +8,6 @@ import {
   ArrowUpRight,
   Bath,
   BedDouble,
-  BedDouble,
   Building2,
   Check,
   Compass,
