@@ -122,7 +122,7 @@ export default function HomePage() {
       visitorMessage ? `Visitor message: ${visitorMessage}` : "",
     ]
       .filter(Boolean)
-      .join("\\n");
+      .join("\n");
 
     const payload = {
       name: String(formData.get("name") || "").trim(),
