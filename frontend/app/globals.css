@@ -556,3 +556,147 @@ h1 em, h2 em { color: #a88c5e; font-weight: 400; }
   .room-tour-room-copy h3 { font-size: 22px; }
   .room-tour-credit { font-size: 8px; }
 }
+
+
+
+/* Two-room 360 degree panorama tour */
+.room-tour-section {
+  background: #e7e8df;
+  padding: 92px max(56px, calc((100vw - 1328px)/2)) 42px;
+}
+.room-tour-heading { margin-bottom: 37px; }
+.room-tour-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(270px, .65fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.room-tour-visual {
+  min-width: 0;
+  padding: 23px 24px 18px;
+  background: #293a34;
+  color: #f0eee5;
+}
+.room-tour-visual-top, .room-tour-visual-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: #bac4b9;
+  font-size: 8px;
+  letter-spacing: .14em;
+}
+.room-tour-visual-top > span { display: inline-flex; align-items: center; gap: 8px; }
+.room-tour-visual-top svg { color: #c7ad7b; }
+.room-tour-live { color: #d7d8c1; }
+.room-tour-live i { width: 6px; height: 6px; border-radius: 50%; background: #a9b98d; box-shadow: 0 0 0 4px rgba(169,185,141,.13); }
+.room-tour-frame {
+  position: relative;
+  height: clamp(320px, 34vw, 485px);
+  min-height: 300px;
+  margin-top: 17px;
+  overflow: hidden;
+  border: 1px solid rgba(222,226,210,.24);
+  background: #1a2421;
+}
+.room-tour-canvas { position: absolute; inset: 0; }
+.room-tour-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.room-tour-canvas-hint {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: rgba(246,244,235,.78);
+  text-shadow: 0 1px 5px rgba(0,0,0,.75);
+  font-size: 8px;
+  letter-spacing: .14em;
+  pointer-events: none;
+}
+.room-tour-visual-bottom { padding-top: 15px; color: #9eada2; font-size: 7px; }
+.room-tour-info {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 27px 25px;
+  background: #f2f1e9;
+  border: 1px solid rgba(37,51,45,.15);
+}
+.room-tour-info > .panel-kicker { color: #8b7857; }
+.room-tour-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 19px;
+}
+.room-tour-tab {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 51px;
+  padding: 0 13px;
+  border: 1px solid rgba(37,51,45,.16);
+  background: transparent;
+  color: #68746c;
+  text-align: left;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+.room-tour-tab:hover { border-color: #b79a67; color: #263630; }
+.room-tour-tab.active { border-color: #293a34; background: #293a34; color: #f2f0e8; }
+.room-tour-tab span { flex: 1; font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+.room-tour-tab svg { color: #a88c5e; }
+.room-tour-tab.active svg { color: #d4bd90; }
+.room-tour-room-copy {
+  flex: 1;
+  margin-top: 31px;
+  padding-top: 23px;
+  border-top: 1px solid var(--line);
+}
+.room-tour-room-number { color: #a88c5e; font-family: Georgia, serif; font-size: 18px; }
+.room-tour-room-copy h3 { margin: 12px 0 9px; color: #293a34; font-family: Georgia, serif; font-size: 25px; line-height: 1.15; font-weight: 400; }
+.room-tour-room-copy p { margin: 0; color: #78827a; font-size: 11px; line-height: 1.85; }
+.room-tour-features { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 21px; }
+.room-tour-features span { padding: 7px 8px; border: 1px solid rgba(37,51,45,.15); color: #7a847b; font-size: 7px; letter-spacing: .1em; }
+.room-tour-enquire {
+  margin-top: 25px;
+  justify-content: space-between;
+  width: 100%;
+  border-color: rgba(37,51,45,.35);
+  color: #293a34;
+}
+.room-tour-enquire:hover { background: #e7e8df; }
+.room-tour-credit {
+  margin: 15px 0 0;
+  color: #818a80;
+  font-size: 9px;
+  line-height: 1.7;
+}
+.room-tour-credit a { color: #8b7857; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1000px) {
+  .room-tour-section { padding-left: 28px; padding-right: 28px; }
+  .room-tour-layout { grid-template-columns: 1fr; }
+  .room-tour-info { min-height: 330px; }
+  .room-tour-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+  .room-tour-room-copy { margin-top: 23px; }
+}
+@media (max-width: 680px) {
+  .room-tour-section { padding: 64px 18px 35px; }
+  .room-tour-visual { padding: 17px 13px 14px; }
+  .room-tour-visual-top, .room-tour-visual-bottom { font-size: 7px; }
+  .room-tour-frame { min-height: 280px; height: 72vw; margin-top: 13px; }
+  .room-tour-canvas-hint { left: 12px; right: 12px; top: 12px; font-size: 6px; }
+  .room-tour-info { padding: 23px 19px; }
+  .room-tour-tab { min-height: 47px; gap: 7px; padding: 0 9px; }
+  .room-tour-tab span { font-size: 8px; }
+  .room-tour-room-copy h3 { font-size: 22px; }
+  .room-tour-credit { font-size: 8px; }
+}
