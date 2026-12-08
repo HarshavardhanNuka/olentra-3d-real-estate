@@ -164,6 +164,6 @@ ${message || "No message provided."}
     }
   })
 
-  .listen(PORT);
+  .listen({ port: PORT, hostname: "0.0.0.0" });
 
 console.log(`Olentra backend running at http://localhost:${PORT}`);
