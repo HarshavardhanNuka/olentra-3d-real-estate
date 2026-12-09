@@ -222,11 +222,12 @@ export default function HomePage() {
         </button>
 
         <nav className={`main-nav ${menuOpen ? "is-open" : ""}`}>
+          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
           <a href="#residences" onClick={() => setMenuOpen(false)}>Residences</a>
           <a href="#architecture" onClick={() => setMenuOpen(false)}>Architecture</a>
-          <a href="#location" onClick={() => setMenuOpen(false)}>Location</a>
+          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
           <a className="nav-contact" href="#booking" onClick={() => setMenuOpen(false)}>
-            Enquire <ArrowUpRight size={14} />
+            Book a Viewing <ArrowUpRight size={14} />
           </a>
         </nav>
       </header>
@@ -603,7 +604,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="story-strip" id="location">
+      <section className="story-strip" id="about">
         <div className="story-icon"><Compass size={21} /></div>
         <div>
           <span className="eyebrow">A MORE CONSIDERED ADDRESS</span>
@@ -626,8 +627,10 @@ export default function HomePage() {
         </div>
         <div className="footer-contact">
           <span className="eyebrow">PRIVATE ENQUIRIES</span>
-          <a href="mailto:hello@aurelia-residences.example">hello@aurelia-residences.example</a>
-          <a href="tel:+914000000000">+91 40 0000 0000</a>
+          <p>Arrange a personal introduction to Aurelia Residences.</p>
+          <a className="footer-booking-link" href="#booking">
+            Book a private viewing <ArrowUpRight size={14} />
+          </a>
         </div>
         <div className="footer-bottom">
           <span>© 2026 AURELIA RESIDENCES. CONCEPT PROJECT.</span>
