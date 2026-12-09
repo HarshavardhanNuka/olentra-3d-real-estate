@@ -85,18 +85,52 @@ const apartmentOptions = [
 ];
 
 function ApartmentPlan({ apartment }) {
+  const bathroomNumber = apartment.bedrooms === 3 ? "06" : "05";
+  const balconyNumber = apartment.bedrooms === 3 ? "07" : "06";
+  const roomKey = [
+    { number: "01", name: "Living + dining", size: "22′ × 15′" },
+    { number: "02", name: "Kitchen", size: "10′ × 9′" },
+    { number: "03", name: "Master bedroom", size: "14′ × 12′" },
+    { number: "04", name: "Bedroom 02", size: "12′ × 11′" },
+    ...(apartment.bedrooms === 3
+      ? [{ number: "05", name: "Bedroom 03", size: "11′ × 10′" }]
+      : []),
+    { number: bathroomNumber, name: "Bathroom", size: "Shared / ensuite" },
+    { number: balconyNumber, name: "Balcony", size: "Outdoor space" },
+  ];
+
   return (
-    <div className={`unit-plan ${apartment.layout}`} aria-label={`Illustrative floor plan for ${apartment.type}`}>
-      <div className="room room-living"><strong>LIVING + DINING</strong><small>22&apos; × 15&apos;</small></div>
-      <div className="room room-kitchen"><strong>KITCHEN</strong><small>10&apos; × 9&apos;</small></div>
-      <div className="room room-master"><strong>MASTER BEDROOM</strong><small>14&apos; × 12&apos;</small></div>
-      <div className="room room-bedroom"><strong>BEDROOM 02</strong><small>12&apos; × 11&apos;</small></div>
+    <div className={`unit-plan ${apartment.layout}`} aria-label={`Illustrative floor plan for ${apartment.type}, with numbered room key`}>
+      <div className="room room-living">
+        <span className="room-number">01</span>
+        <strong>LIVING + DINING</strong><small>22′ × 15′</small>
+      </div>
+      <div className="room room-kitchen">
+        <span className="room-number">02</span>
+        <strong>KITCHEN</strong><small>10′ × 9′</small>
+      </div>
+      <div className="room room-master">
+        <span className="room-number">03</span>
+        <strong>MASTER BEDROOM</strong><small>14′ × 12′</small>
+      </div>
+      <div className="room room-bedroom">
+        <span className="room-number">04</span>
+        <strong>BEDROOM 02</strong><small>12′ × 11′</small>
+      </div>
       {apartment.bedrooms === 3 && (
-        <div className="room room-bedroom-two"><strong>BEDROOM 03</strong><small>11&apos; × 10&apos;</small></div>
+        <div className="room room-bedroom-two">
+          <span className="room-number">05</span>
+          <strong>BEDROOM 03</strong><small>11′ × 10′</small>
+        </div>
       )}
-      <div className="room room-bath"><strong>BATH</strong></div>
-      <div className="room room-balcony"><strong>BALCONY</strong></div>
-      <div className="room room-entry"><strong>ENTRY</strong></div>
+      <div className="room room-bath">
+        <span className="room-number">{bathroomNumber}</span>
+        <strong>BATHROOM</strong>
+      </div>
+      <div className="room room-balcony">
+        <span className="room-number">{balconyNumber}</span>
+        <strong>BALCONY</strong>
+      </div>
     </div>
   );
 }
@@ -373,6 +407,24 @@ export default function HomePage() {
               <span className="panel-kicker">PLAN KEY</span>
               <h3>{selectedApartment.type}</h3>
               <p>{selectedApartment.description}</p>
+              <div className="room-key-list" aria-label="Numbered room key">
+                {[
+                  { number: "01", name: "Living + dining", size: "22′ × 15′" },
+                  { number: "02", name: "Kitchen", size: "10′ × 9′" },
+                  { number: "03", name: "Master bedroom", size: "14′ × 12′" },
+                  { number: "04", name: "Bedroom 02", size: "12′ × 11′" },
+                  ...(selectedApartment.bedrooms === 3
+                    ? [{ number: "05", name: "Bedroom 03", size: "11′ × 10′" }]
+                    : []),
+                  { number: selectedApartment.bedrooms === 3 ? "06" : "05", name: "Bathroom", size: "Shared / ensuite" },
+                  { number: selectedApartment.bedrooms === 3 ? "07" : "06", name: "Balcony", size: "Outdoor space" },
+                ].map((room) => (
+                  <div className="room-key-item" key={room.number}>
+                    <span className="room-key-number">{room.number}</span>
+                    <span className="room-key-name">{room.name}<small>{room.size}</small></span>
+                  </div>
+                ))}
+              </div>
               <div className="plan-key-row"><span>Bedrooms</span><strong>{selectedApartment.bedrooms}</strong></div>
               <div className="plan-key-row"><span>Bathrooms</span><strong>{selectedApartment.bathrooms}</strong></div>
               <div className="plan-key-row"><span>Balconies</span><strong>{selectedApartment.balconies}</strong></div>
