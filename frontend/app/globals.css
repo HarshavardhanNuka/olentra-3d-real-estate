@@ -357,9 +357,15 @@ h1 em, h2 em { color: #a88c5e; font-weight: 400; }
   background-image: linear-gradient(rgba(74,91,78,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(74,91,78,.05) 1px, transparent 1px);
   background-size: 20px 20px;
 }
-.room { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 10px; text-align: center; border: 1px solid #aab4a6; background: #f1f0e8; color: #34463c; }
+.room { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 20px 10px 10px; text-align: center; border: 1px solid #aab4a6; background: #f1f0e8; color: #34463c; }
 .room strong { font-size: 8px; letter-spacing: .13em; }
 .room small { color: #828b80; font-size: 9px; }
+.room-number { position: absolute; top: 8px; left: 8px; display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1px solid rgba(168,140,94,.56); border-radius: 50%; background: #293a34; color: #f2e8d1; font-size: 8px; font-weight: 700; letter-spacing: .04em; box-shadow: 0 2px 6px rgba(29,40,38,.12); }
+.room-key-list { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 12px; margin: 19px 0 22px; }
+.room-key-item { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 9px 8px; border: 1px solid rgba(37,51,45,.12); background: rgba(255,255,255,.32); }
+.room-key-number { flex: 0 0 25px; width: 25px; height: 25px; display: grid; place-items: center; border-radius: 50%; background: #293a34; color: #f2e8d1; font-size: 9px; font-weight: 700; }
+.room-key-name { display: flex; flex-direction: column; gap: 3px; min-width: 0; color: #34463c; font-size: 9px; line-height: 1.25; }
+.room-key-name small { color: #828b80; font-size: 8px; }
 .room-living { grid-area: 1 / 1 / 3 / 2; background: #e9e8dc; }
 .room-kitchen { grid-area: 3 / 1 / 4 / 2; background: #d4ded2; }
 .room-master { grid-area: 1 / 2 / 3 / 3; background: #eeeade; }
@@ -382,12 +388,16 @@ h1 em, h2 em { color: #a88c5e; font-weight: 400; }
 .plan-enquire { width: 100%; justify-content: space-between; margin-top: 21px; }
 
 @media (max-width: 1000px) {
+  .room-key-list { grid-template-columns: 1fr 1fr; }
   .apartment-section { padding-left: 28px; padding-right: 28px; }
   .floor-view-layout { grid-template-columns: 1fr; }
   .apartment-detail-card { min-height: 0; }
   .apartment-plan-content { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
+  .room-key-list { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .room-key-item { gap: 7px; padding: 8px 6px; }
+  .room-key-name { font-size: 8px; }
   .apartment-section { padding: 64px 18px 70px; }
   .floor-plate-card { padding: 19px 13px 16px; }
   .floor-plate-heading { font-size: 7px; }
