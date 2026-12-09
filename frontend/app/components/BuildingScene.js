@@ -370,7 +370,7 @@ export default function BuildingScene({ activeFloor, onSelectFloor }) {
   return (
     <div
       className="building-canvas"
-      aria-label="Interactive realistic 3D residential towers. The model rotates slowly; drag to orbit, scroll to zoom, and click a floor to select it."
+      aria-label="Interactive realistic 3D residential towers. The model rotates slowly; drag or swipe to orbit, pinch or scroll to zoom, and tap or click a floor to select it."
     >
       <Canvas
         shadows
@@ -383,7 +383,8 @@ export default function BuildingScene({ activeFloor, onSelectFloor }) {
         </Suspense>
       </Canvas>
       <div className="canvas-hint">
-        AUTO ROTATING <span>•</span> DRAG TO ORBIT <span>•</span> SCROLL TO ZOOM <span>•</span> CLICK A FLOOR
+        <span className="canvas-hint-desktop">AUTO ROTATING · DRAG TO ORBIT · SCROLL TO ZOOM · CLICK A FLOOR</span>
+        <span className="canvas-hint-mobile">AUTO ROTATING · SWIPE TO ORBIT · PINCH TO ZOOM · TAP A FLOOR</span>
       </div>
     </div>
   );
