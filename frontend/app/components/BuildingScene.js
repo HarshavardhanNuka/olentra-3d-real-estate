@@ -46,37 +46,83 @@ function useTowerAsset(targetHeight) {
 
 function FloorHighlight({ width, depth, height, floor }) {
   const y = height * ((floor - 0.5) / FLOOR_COUNT);
-  const rail = 0.035;
-  const thickness = 0.028;
-  const material = (
+  const bandHeight = (height / FLOOR_COUNT) * 0.76;
+  const railHeight = 0.025;
+  const railDepth = 0.035;
+  const faceOffset = 0.018;
+
+  const glass = (
+    <meshPhysicalMaterial
+      color="#f1c77f"
+      emissive="#a96f2d"
+      emissiveIntensity={0.46}
+      metalness={0.18}
+      roughness={0.2}
+      transparent
+      opacity={0.34}
+      depthWrite={false}
+      side={THREE.DoubleSide}
+      clearcoat={0.9}
+      clearcoatRoughness={0.16}
+    />
+  );
+  const gold = (
     <meshStandardMaterial
-      color="#f0c982"
-      emissive="#bd8840"
-      emissiveIntensity={1.15}
-      metalness={0.62}
-      roughness={0.24}
+      color="#f4d39a"
+      emissive="#c48a3c"
+      emissiveIntensity={1.35}
+      metalness={0.68}
+      roughness={0.22}
     />
   );
 
   return (
     <group position={[0, y, 0]}>
-      <mesh position={[0, 0, depth / 2 + rail / 2]}>
-        <boxGeometry args={[width + rail * 2, thickness, rail]} />
-        {material}
+      {/* Warm translucent panels wrap the selected level on all four elevations. */}
+      <mesh position={[0, 0, depth / 2 + faceOffset]}>
+        <boxGeometry args={[width * 1.018, bandHeight, 0.018]} />
+        {glass}
       </mesh>
-      <mesh position={[0, 0, -depth / 2 - rail / 2]}>
-        <boxGeometry args={[width + rail * 2, thickness, rail]} />
-        {material}
+      <mesh position={[0, 0, -depth / 2 - faceOffset]}>
+        <boxGeometry args={[width * 1.018, bandHeight, 0.018]} />
+        {glass}
       </mesh>
-      <mesh position={[width / 2 + rail / 2, 0, 0]}>
-        <boxGeometry args={[rail, thickness, depth]} />
-        {material}
+      <mesh position={[width / 2 + faceOffset, 0, 0]}>
+        <boxGeometry args={[0.018, bandHeight, depth * 1.018]} />
+        {glass}
       </mesh>
-      <mesh position={[-width / 2 - rail / 2, 0, 0]}>
-        <boxGeometry args={[rail, thickness, depth]} />
-        {material}
+      <mesh position={[-width / 2 - faceOffset, 0, 0]}>
+        <boxGeometry args={[0.018, bandHeight, depth * 1.018]} />
+        {glass}
       </mesh>
-      <pointLight position={[0, 0.12, 0]} color="#e8bb77" intensity={0.38} distance={2.4} />
+
+      {/* Bright metallic edges keep the active level visible while orbiting. */}
+      {[-1, 1].map((edge) => (
+        <group key={edge} position={[0, edge * (bandHeight / 2), 0]}>
+          <mesh position={[0, 0, depth / 2 + railDepth / 2]}>
+            <boxGeometry args={[width * 1.055, railHeight, railDepth]} />
+            {gold}
+          </mesh>
+          <mesh position={[0, 0, -depth / 2 - railDepth / 2]}>
+            <boxGeometry args={[width * 1.055, railHeight, railDepth]} />
+            {gold}
+          </mesh>
+          <mesh position={[width / 2 + railDepth / 2, 0, 0]}>
+            <boxGeometry args={[railDepth, railHeight, depth * 1.055]} />
+            {gold}
+          </mesh>
+          <mesh position={[-width / 2 - railDepth / 2, 0, 0]}>
+            <boxGeometry args={[railDepth, railHeight, depth * 1.055]} />
+            {gold}
+          </mesh>
+        </group>
+      ))}
+      <pointLight
+        position={[0, 0.08, 0]}
+        color="#e8bb77"
+        intensity={0.72}
+        distance={Math.max(width, depth) * 1.6}
+      />
     </group>
   );
 }
