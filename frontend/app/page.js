@@ -139,6 +139,20 @@ function ApartmentPlan({ apartment }) {
   );
 }
 
+function getTodayInIndia() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const values = Object.fromEntries(
+    parts.filter((part) => part.type !== "literal").map((part) => [part.type, part.value])
+  );
+
+  return `${values.year}-${values.month}-${values.day}`;
+}
+
 export default function HomePage() {
   const [activeFloor, setActiveFloor] = useState(8);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -559,7 +573,7 @@ export default function HomePage() {
               </label>
               <label className="booking-field">
                 <span>Preferred viewing date *</span>
-                <input name="preferredDate" type="date" min={new Date().toISOString().slice(0, 10)} required />
+                <input name="preferredDate" type="date" min={getTodayInIndia()} required />
               </label>
               <label className="booking-field booking-message-field">
                 <span>Anything we should know? <small>OPTIONAL</small></span>
