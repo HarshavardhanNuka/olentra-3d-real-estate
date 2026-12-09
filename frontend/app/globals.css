@@ -137,6 +137,9 @@ h1 em, h2 em { color: #a88c5e; font-weight: 400; }
 .footer-brand > span { color: #969d94; font-size: 8px; letter-spacing: .16em; }
 .footer-contact { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; color: #68746c; font-size: 11px; }
 .footer-contact .eyebrow { margin-bottom: 4px; }
+.footer-contact p { max-width: 270px; margin: 0; color: #68746c; line-height: 1.7; text-align: right; }
+.footer-contact .footer-booking-link { display: inline-flex; align-items: center; gap: 9px; padding: 12px 15px; border: 1px solid var(--line); color: var(--ink); letter-spacing: .08em; text-transform: uppercase; font-size: 9px; transition: background .2s ease, color .2s ease; }
+.footer-contact .footer-booking-link:hover { background: var(--ink); color: #f4f1e7; }
 .footer-bottom { grid-column: 1 / -1; display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 18px; color: #929a91; font-size: 8px; letter-spacing: .13em; }
 .footer-bottom span:last-child { display: inline-flex; align-items: center; gap: 8px; }
 
@@ -185,6 +188,7 @@ h1 em, h2 em { color: #a88c5e; font-weight: 400; }
   .round-arrow { width: 39px; height: 39px; }
   .site-footer { width: calc(100% - 36px); grid-template-columns: 1fr; gap: 30px; padding-top: 35px; }
   .footer-contact { align-items: flex-start; }
+  .footer-contact p { text-align: left; }
   .footer-bottom { flex-direction: column; gap: 12px; }
 }
 
