@@ -23,9 +23,12 @@ function PanoramaSphere({ room }) {
 
   useEffect(() => {
     const element = gl.domElement;
+    const activePointers = new Map();
     let dragging = false;
     let previousX = 0;
     let previousY = 0;
+    let pinchStartDistance = 0;
+    let pinchStartFov = camera.fov;
 
     camera.position.set(0, 0, 0);
     camera.rotation.set(0, 0, 0);
@@ -33,15 +36,46 @@ function PanoramaSphere({ room }) {
     camera.fov = 76;
     camera.updateProjectionMatrix();
 
+    const pointerDistance = (first, second) =>
+      Math.hypot(second.x - first.x, second.y - first.y);
+
     const handlePointerDown = (event) => {
-      dragging = true;
-      previousX = event.clientX;
-      previousY = event.clientY;
+      activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
       element.setPointerCapture?.(event.pointerId);
-      element.style.cursor = "grabbing";
+
+      if (activePointers.size === 1) {
+        dragging = true;
+        previousX = event.clientX;
+        previousY = event.clientY;
+        element.style.cursor = "grabbing";
+      } else if (activePointers.size === 2) {
+        const [first, second] = [...activePointers.values()];
+        pinchStartDistance = pointerDistance(first, second);
+        pinchStartFov = camera.fov;
+        dragging = false;
+      }
     };
 
     const handlePointerMove = (event) => {
+      if (!activePointers.has(event.pointerId)) return;
+
+      activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+      if (activePointers.size >= 2) {
+        const [first, second] = [...activePointers.values()];
+        const currentDistance = pointerDistance(first, second);
+
+        if (pinchStartDistance > 0 && currentDistance > 0) {
+          camera.fov = THREE.MathUtils.clamp(
+            pinchStartFov * (pinchStartDistance / currentDistance),
+            48,
+            92
+          );
+          camera.updateProjectionMatrix();
+        }
+        return;
+      }
+
       if (!dragging) return;
 
       const deltaX = event.clientX - previousX;
@@ -59,10 +93,23 @@ function PanoramaSphere({ room }) {
     };
 
     const stopDragging = (event) => {
-      dragging = false;
-      if (event?.pointerId !== undefined && element.hasPointerCapture?.(event.pointerId)) {
-        element.releasePointerCapture(event.pointerId);
+      if (event?.pointerId !== undefined) {
+        activePointers.delete(event.pointerId);
+        if (element.hasPointerCapture?.(event.pointerId)) {
+          element.releasePointerCapture(event.pointerId);
+        }
       }
+
+      if (activePointers.size === 1) {
+        const remaining = [...activePointers.values()][0];
+        previousX = remaining.x;
+        previousY = remaining.y;
+        dragging = true;
+      } else {
+        dragging = false;
+      }
+
+      pinchStartDistance = 0;
       element.style.cursor = "grab";
     };
 
@@ -114,8 +161,8 @@ export default function RoomTour({ activeRoom }) {
       role="img"
       aria-label={
         activeRoom === "living"
-          ? "360 degree living room panorama. Drag to look around."
-          : "360 degree bedroom panorama. Drag to look around."
+          ? "360 degree living room panorama. Swipe or drag to look around; pinch to zoom."
+          : "360 degree bedroom panorama. Swipe or drag to look around; pinch to zoom."
       }
     >
       <Canvas
@@ -130,7 +177,8 @@ export default function RoomTour({ activeRoom }) {
       </Canvas>
       <div className="room-tour-canvas-hint">
         <span>360° PANORAMA</span>
-        <span>DRAG TO LOOK AROUND · SCROLL TO ZOOM</span>
+        <span className="room-hint-desktop">DRAG TO LOOK AROUND · SCROLL TO ZOOM</span>
+        <span className="room-hint-mobile">SWIPE TO LOOK AROUND · PINCH TO ZOOM</span>
       </div>
     </div>
   );
