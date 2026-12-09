@@ -468,7 +468,7 @@ export default function HomePage() {
         </div>
 
         <p className="room-tour-credit">
-          360° panorama assets: <a href="https://polyhaven.com/a/cayley_interior" target="_blank" rel="noreferrer">Cayley Interior</a> and <a href="https://polyhaven.com/a/hotel_room" target="_blank" rel="noreferrer">Hotel Room</a> by Greg Zaal · Poly Haven · CC0.
+          360° panorama assets: <a href="https://polyhaven.com/a/lythwood_lounge" target="_blank" rel="noreferrer">Lythwood Lounge</a> by Greg Zaal and <a href="https://polyhaven.com/a/relax_inn_seaview_suite" target="_blank" rel="noreferrer">Relax Inn Seaview Suite</a> by Dario Barresi and Jenelle van Heerden · Poly Haven · CC0.
           These are illustrative sample interiors, not photographs of a specific Aurelia apartment.
         </p>
       </section>
