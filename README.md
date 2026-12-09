@@ -205,14 +205,20 @@ Do not commit `.env`, `.env.local`, Gmail credentials or App Passwords. Add secr
 - Changes to backend SMTP or CORS variables require a new backend deployment.
 - `FRONTEND_URL` must exactly match the browser origin, without a trailing slash.
 
-## 360° room-tour asset credits
+## 3D building model and 360° room-tour asset credits
+
+### Interactive building model
+
+The architectural tower mesh is [Apartment Tower Block](https://mint.gg/free-3d-models/apartment-tower-block) from [Mint](https://mint.gg/), supplied as a 3.8 MB GLB and released under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). The scene uses two scaled instances of the model. Since the source is a single mesh, the 12-level picker uses transparent interaction zones and a gold perimeter highlight band to indicate the selected conceptual level; the source mesh itself is not split into individually editable floor meshes.
+
+### 360° room panoramas
 
 The room-tour panoramas are sample interior assets from [Poly Haven](https://polyhaven.com/), released under CC0:
 
-- [Cayley Interior](https://polyhaven.com/a/cayley_interior) — Greg Zaal / Poly Haven
-- [Hotel Room](https://polyhaven.com/a/hotel_room) — Greg Zaal / Poly Haven
+- [Lythwood Lounge](https://polyhaven.com/a/lythwood_lounge) — Greg Zaal / Poly Haven
+- [Relax Inn Seaview Suite](https://polyhaven.com/a/relax_inn_seaview_suite) — Dario Barresi and Jenelle van Heerden / Poly Haven
 
-These panoramas are illustrative sample interiors and are not photographs of an Aurelia apartment.
+These are illustrative sample interiors, not photographs of a specific Aurelia apartment.
 
 ## Verification
 
