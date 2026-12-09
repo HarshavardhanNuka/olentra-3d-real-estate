@@ -86,8 +86,8 @@ h1 em, h2 em { color: #a88c5e; font-weight: 400; }
 .scene-frame::before { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(91,105,92,.12); pointer-events: none; z-index: 1; }
 .building-canvas { position: absolute; inset: 0; }
 .building-canvas canvas { display: block; width: 100%; height: 100%; }
-.canvas-hint { position: absolute; left: 31px; top: 28px; color: #738079; font-size: 8px; letter-spacing: .16em; pointer-events: none; }
-.canvas-hint span { color: var(--gold); padding: 0 5px; }
+.canvas-hint { position: absolute; left: 31px; right: 31px; top: 28px; color: #738079; font-size: 8px; letter-spacing: .16em; pointer-events: none; }
+.canvas-hint .canvas-hint-mobile { display: none; }
 .scene-caption { position: absolute; bottom: 25px; left: 31px; right: 31px; display: flex; justify-content: space-between; color: #68756c; font-size: 8px; letter-spacing: .14em; pointer-events: none; }
 .scene-caption span:last-child { display: flex; align-items: center; gap: 8px; }
 .scene-caption svg { color: #9a8258; }
@@ -168,7 +168,11 @@ h1 em, h2 em { color: #a88c5e; font-weight: 400; }
   .hero-metrics span { font-size: 7px; }
   .scene-frame { height: 390px; min-height: 390px; }
   .scene-frame::before { inset: 10px; }
-  .canvas-hint { left: 18px; top: 20px; font-size: 7px; }
+  .canvas-hint { left: 12px; right: 12px; top: 18px; font-size: 6px; letter-spacing: .08em; line-height: 1.5; }
+  .canvas-hint .canvas-hint-desktop { display: none; }
+  .canvas-hint .canvas-hint-mobile { display: block; }
+  .room-tour-canvas-hint .room-hint-desktop { display: none; }
+  .room-tour-canvas-hint .room-hint-mobile { display: inline; text-align: right; }
   .scene-caption { left: 18px; right: 18px; bottom: 18px; font-size: 7px; }
   .art-topline, .art-footnote { font-size: 7px; }
   .explore-section { padding: 64px 18px 70px; }
@@ -481,6 +485,7 @@ h1 em, h2 em { color: #a88c5e; font-weight: 400; }
   cursor: grab;
   touch-action: none;
 }
+.room-tour-canvas-hint .room-hint-mobile { display: none; }
 .room-tour-canvas-hint {
   position: absolute;
   top: 18px;
