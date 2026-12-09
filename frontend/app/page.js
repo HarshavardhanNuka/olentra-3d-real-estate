@@ -87,17 +87,6 @@ const apartmentOptions = [
 function ApartmentPlan({ apartment }) {
   const bathroomNumber = apartment.bedrooms === 3 ? "06" : "05";
   const balconyNumber = apartment.bedrooms === 3 ? "07" : "06";
-  const roomKey = [
-    { number: "01", name: "Living + dining", size: "22′ × 15′" },
-    { number: "02", name: "Kitchen", size: "10′ × 9′" },
-    { number: "03", name: "Master bedroom", size: "14′ × 12′" },
-    { number: "04", name: "Bedroom 02", size: "12′ × 11′" },
-    ...(apartment.bedrooms === 3
-      ? [{ number: "05", name: "Bedroom 03", size: "11′ × 10′" }]
-      : []),
-    { number: bathroomNumber, name: "Bathroom", size: "Shared / ensuite" },
-    { number: balconyNumber, name: "Balcony", size: "Outdoor space" },
-  ];
 
   return (
     <div className={`unit-plan ${apartment.layout}`} aria-label={`Illustrative floor plan for ${apartment.type}, with numbered room key`}>
