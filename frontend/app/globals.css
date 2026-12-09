@@ -347,7 +347,7 @@ h1 em, h2 em { color: #a88c5e; font-weight: 400; }
 .apartment-plan-content { display: grid; grid-template-columns: 1.4fr .6fr; gap: 16px; align-items: stretch; }
 .unit-plan {
   display: grid;
-  grid-template-columns: 1.15fr .9fr .9fr;
+  grid-template-columns: 1.08fr 1fr 1fr .88fr;
   grid-template-rows: 1fr .9fr .62fr;
   gap: 7px;
   min-height: 430px;
@@ -369,16 +369,15 @@ h1 em, h2 em { color: #a88c5e; font-weight: 400; }
 .room-living { grid-area: 1 / 1 / 3 / 2; background: #e9e8dc; }
 .room-kitchen { grid-area: 3 / 1 / 4 / 2; background: #d4ded2; }
 .room-master { grid-area: 1 / 2 / 3 / 3; background: #eeeade; }
-.room-bedroom { grid-area: 1 / 3 / 2 / 4; }
-.room-bedroom-two { grid-area: 2 / 3 / 3 / 4; }
-.room-bath { grid-area: 3 / 2 / 4 / 3; background: #cbd8d3; }
-.room-balcony { grid-area: 3 / 3 / 4 / 4; background: #d6dfd2; }
-.room-entry { grid-area: 4 / 1 / 5 / 4; display: none; }
-.unit-plan.two-bed { grid-template-rows: 1fr .9fr .62fr; }
-.unit-plan.two-bed .room-master { grid-area: 1 / 2 / 3 / 3; }
-.unit-plan.two-bed .room-bedroom { grid-area: 1 / 3 / 3 / 4; }
-.unit-plan.two-bed .room-bath { grid-area: 3 / 2 / 4 / 3; }
-.unit-plan.two-bed .room-balcony { grid-area: 3 / 3 / 4 / 4; }
+.room-bedroom-two { grid-area: 1 / 3 / 2 / 4; }
+.room-bedroom-three { grid-area: 2 / 3 / 3 / 4; }
+.room-bathroom-one { grid-area: 3 / 2 / 4 / 3; background: #cbd8d3; }
+.room-bathroom-two { grid-area: 3 / 3 / 4 / 4; background: #cbd8d3; }
+.room-bathroom-three { grid-area: 1 / 4 / 2 / 5; background: #cbd8d3; }
+.room-balcony-one { grid-area: 2 / 4 / 3 / 5; background: #d6dfd2; }
+.room-balcony-two { grid-area: 3 / 4 / 4 / 5; background: #d6dfd2; }
+.unit-plan.two-bed .room-bedroom-two { grid-area: 1 / 3 / 3 / 4; }
+.unit-plan.two-bed .room-balcony-one { grid-area: 1 / 4 / 3 / 5; }
 .plan-key { padding: 29px 31px; background: #e8e7dc; border: 1px solid rgba(37,51,45,.15); }
 .plan-key .panel-kicker { color: #8b7857; }
 .plan-key h3 { margin: 15px 0 8px; font-family: Georgia, serif; font-size: 23px; font-weight: 400; }
@@ -395,6 +394,11 @@ h1 em, h2 em { color: #a88c5e; font-weight: 400; }
   .apartment-plan-content { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
+  .unit-plan { grid-template-columns: 1.05fr 1fr 1fr .86fr; gap: 5px; min-height: 350px; padding: 8px; }
+  .room { padding: 18px 4px 6px; gap: 5px; }
+  .room strong { font-size: 6px; letter-spacing: .07em; }
+  .room small { font-size: 7px; }
+  .room-number { top: 5px; left: 5px; width: 18px; height: 18px; font-size: 7px; }
   .room-key-list { grid-template-columns: 1fr 1fr; gap: 7px; }
   .room-key-item { gap: 7px; padding: 8px 6px; }
   .room-key-name { font-size: 8px; }
